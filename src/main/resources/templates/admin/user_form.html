@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout/base :: content">
+<head>
+<title>User Form</title>
+</head>
+<body>
+	<h2 th:text="${user.id == null ? 'Create User' : 'Edit User'}"></h2>
+	<form th:action="@{/admin/users/save}" th:object="${user}"
+		method="post">
+		<input type="hidden" th:field="*{id}" /> <label>Username:</label> <input
+			type="text" th:field="*{username}" /><br /> <label>Email:</label> <input
+			type="email" th:field="*{email}" /><br /> <label>Password:</label> <input
+			type="password" th:field="*{password}" /><br /> <label>Roles:</label>
+		<select th:field="*{roles}" multiple>
+			<option th:each="r : ${roles}" th:value="${r}" th:text="${r.name}"></option>
+		</select><br />
+		<button type="submit">Save</button>
+	</form>
+</body>
+</html>

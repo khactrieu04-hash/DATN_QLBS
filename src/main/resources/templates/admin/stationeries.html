@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout/base :: content">
+<head>
+<title>Stationeries</title>
+</head>
+<body>
+	<h2>Stationeries</h2>
+	<a th:href="@{/admin/stationeries/create}">Add</a>
+	<table border="1">
+		<tr>
+			<th>ID</th>
+			<th>Name</th>
+			<th>Price</th>
+			<th>Action</th>
+		</tr>
+		<tr th:each="s : ${stationeries}">
+			<td th:text="${s.id}"></td>
+			<td th:text="${s.name}"></td>
+			<td th:text="${s.price}"></td>
+			<td><a th:href="@{'/admin/stationeries/edit/' + ${s.id}}">Edit</a>
+				<a th:href="@{'/admin/stationeries/delete/' + ${s.id}}">Delete</a></td>
+		</tr>
+	</table>
+</body>
+</html>

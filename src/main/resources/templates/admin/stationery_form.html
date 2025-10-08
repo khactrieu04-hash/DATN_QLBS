@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout/base :: content">
+<head>
+<title>Stationery Form</title>
+</head>
+<body>
+	<h2
+		th:text="${stationery.id == null ? 'Create Stationery' : 'Edit Stationery'}"></h2>
+	<form th:action="@{/admin/stationeries/save}" th:object="${stationery}"
+		method="post">
+		<input type="hidden" th:field="*{id}" /> <label>Name:</label> <input
+			type="text" th:field="*{name}" /><br /> <label>Price:</label> <input
+			type="number" th:field="*{price}" step="0.01" /><br />
+		<button type="submit">Save</button>
+	</form>
+</body>
+</html>

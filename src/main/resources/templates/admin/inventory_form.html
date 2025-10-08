@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout/base :: content">
+<head>
+<title>Inventory Form</title>
+</head>
+<body>
+	<h1
+		th:text="${inventory.id == null ? 'Add Inventory' : 'Edit Inventory'}"></h1>
+	<form th:action="@{/admin/inventories}" th:object="${inventory}"
+		method="post">
+		<input type="hidden" th:if="${inventory.id != null}" th:field="*{id}" />
+		<label>Product: <input th:field="*{productName}" /></label><br /> <label>Quantity:
+			<input type="number" th:field="*{quantity}" />
+		</label><br />
+		<button type="submit">Save</button>
+	</form>
+</body>
+</html>

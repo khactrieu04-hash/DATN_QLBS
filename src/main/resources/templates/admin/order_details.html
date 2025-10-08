@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout/base :: content">
+<head>
+<title>Order Details</title>
+</head>
+<body>
+	<h1>Order Details</h1>
+	<a href="/admin/order-details/new">➕ Add</a>
+	<table>
+		<tr>
+			<th>ID</th>
+			<th>Order</th>
+			<th>Book</th>
+			<th>Quantity</th>
+			<th>Price</th>
+			<th>Action</th>
+		</tr>
+		<tr th:each="d : ${orderDetails}">
+			<td th:text="${d.id}"></td>
+			<td th:text="${d.order.id}"></td>
+			<td th:text="${d.book.title}"></td>
+			<td th:text="${d.quantity}"></td>
+			<td th:text="${d.price}"></td>
+			<td><a th:href="@{/admin/order-details/edit/{id}(id=${d.id})}">✏</a>
+				<a th:href="@{/admin/order-details/delete/{id}(id=${d.id})}"
+				onclick="return confirm('Delete?')">🗑</a></td>
+		</tr>
+	</table>
+</body>
+</html>

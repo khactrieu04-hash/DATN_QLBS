@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Category Form</title>
+<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+	<div class="container mt-4">
+		<h2
+			th:text="${category.id} != null ? '✏ Edit Category' : '➕ Add New Category'"></h2>
+
+		<form
+			th:action="@{${category.id} != null ? '/admin/categories/' + ${category.id} : '/admin/categories'}"
+			th:object="${category}" method="post" class="mt-3">
+
+			<div class="mb-3">
+				<label class="form-label">Name</label> <input type="text"
+					th:field="*{name}" class="form-control"
+					placeholder="Enter category name" required>
+			</div>
+
+			<button type="submit" class="btn btn-success">💾 Save</button>
+			<a th:href="@{/admin/categories}" class="btn btn-secondary">⬅
+				Back</a>
+		</form>
+	</div>
+	<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

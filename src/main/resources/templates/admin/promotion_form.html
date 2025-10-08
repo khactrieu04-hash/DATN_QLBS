@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout/base :: content">
+<head>
+<title>Promotion Form</title>
+</head>
+<body>
+	<h1
+		th:text="${promotion.id == null ? 'Add Promotion' : 'Edit Promotion'}"></h1>
+	<form th:action="@{/admin/promotions}" th:object="${promotion}"
+		method="post">
+		<input type="hidden" th:if="${promotion.id != null}" th:field="*{id}" />
+		<label>Code: <input th:field="*{code}" /></label><br /> <label>Discount:
+			<input type="number" step="0.01" th:field="*{discount}" />
+		</label><br /> <label>Expiry: <input type="date"
+			th:field="*{expiryDate}" /></label><br />
+		<button type="submit">Save</button>
+	</form>
+</body>
+</html>

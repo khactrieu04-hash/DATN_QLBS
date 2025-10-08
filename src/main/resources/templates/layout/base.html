@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title th:replace="layout/fragments :: title">Admin Panel</title>
+</head>
+<body>
+
+	<!-- Sidebar -->
+	<div th:replace="layout/fragments :: sidebar"></div>
+
+	<!-- Content -->
+	<div class="content">
+		<!-- Header -->
+		<div th:replace="layout/fragments :: header"></div>
+
+		<!-- Nội dung động -->
+		<div th:fragment="content">
+			<h1>Default Content</h1>
+		</div>
+
+		<!-- Footer -->
+		<div th:replace="layout/fragments :: footer"></div>
+	</div>
+
+</body>
+</html>

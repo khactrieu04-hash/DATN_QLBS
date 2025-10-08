@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:fragment="title">Admin Panel</title>
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+</body>
+</html>
+
+<!-- Header -->
+<div th:fragment="header" class="header">
+	<h2>📚 Bookstore Admin</h2>
+</div>
+
+<!-- Sidebar -->
+<div th:fragment="sidebar" class="sidebar">
+	<h2>📋 Menu</h2>
+	<a th:href="@{/admin/dashboard}">🏠 Dashboard</a> <a
+		th:href="@{/admin/books}">Books</a> <a th:href="@{/admin/categories}">Categories</a>
+	<a th:href="@{/admin/customers}">Customers</a> <a
+		th:href="@{/admin/inventories}">Inventories</a> <a
+		th:href="@{/admin/orders}">Orders</a> <a
+		th:href="@{/admin/order-details}">Order Details</a> <a
+		th:href="@{/admin/promotions}">Promotions</a> <a
+		th:href="@{/admin/reviews}">Reviews</a> <a th:href="@{/admin/roles}">Roles</a>
+	<a th:href="@{/admin/stationeries}">Stationeries</a> <a
+		th:href="@{/admin/suppliers}">Suppliers</a> <a
+		th:href="@{/admin/users}">Users</a> <br /> <a th:href="@{/logout}">🚪
+		Logout</a>
+</div>
+
+<!-- Footer -->
+<div th:fragment="footer" class="footer">
+	<p>&copy; 2025 Bookstore Admin Panel</p>
+</div>

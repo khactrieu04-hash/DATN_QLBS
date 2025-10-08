@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout/base :: content">
+<head><title>Roles</title></head>
+<body>
+<h2>Roles</h2>
+<a th:href="@{/admin/roles/create}">Add Role</a>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Action</th></tr>
+    <tr th:each="r : ${roles}">
+        <td th:text="${r.id}"></td>
+        <td th:text="${r.name}"></td>
+        <td>
+            <a th:href="@{'/admin/roles/edit/' + ${r.id}}">Edit</a>
+            <a th:href="@{'/admin/roles/delete/' + ${r.id}}">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
